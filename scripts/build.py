@@ -32,12 +32,13 @@ THEMES = {  # shadcn/ui zinc tokens
 # ── data ─────────────────────────────────────────────────────────────────────
 
 PROJECTS = {
-    "skanda": dict(repo=None, logo="skanda.png", accent="#0ea5e9", private=True,
-        eyebrow="Custom model", title="Skanda Grounding",
-        tagline="Reads X-ray, CT and MRI. Outlines every finding. Explains each outline.",
-        desc="A 31B vision-language model I fine-tuned end to end on one DGX Spark: Qwen3-VL-30B-A3B writes the "
-             "report, a [SEG] token per finding drives SAM 2.1 to draw the outline, and every number in the evidence "
-             "is measured from radiologist masks. Trained only on commercially licensed data.",
+    "skanda": dict(repo=None, logo="skanda.png", accent="#0ea5e9", url="https://radgenis.com",
+        eyebrow="Custom model", title="RadGenis · Skanda V1",
+        tagline="Grounded radiology: every finding points to its pixels.",
+        desc="RadGenis is a browser workspace for X-ray, CT and MRI, served by Skanda V1, a 31B vision-language "
+             "model I fine-tuned end to end on one DGX Spark. Qwen3-VL-30B-A3B drafts the report, a [SEG] token per "
+             "finding drives SAM 2.1 to draw the outline, and a clinician accepts or rejects every finding before "
+             "signing. The earlier Skanda-0 run is open on Hugging Face.",
         meta="Qwen3-VL · SAM 2.1 · LoRA · DGX Spark", stars=False),
     "noyce": dict(repo="noyce-ide-dist", logo="noyce-ide.png", accent="#40c8e0",
         eyebrow="Building now", title="Noyce IDE",
@@ -315,7 +316,11 @@ def card(key, p, t, theme, star_counts, wide):
         w, b = badge(t, bx, sy + 23, tech, "outline")
         body += b
         bx += w + 6
-    if p.get("private"):  # private repo: say so instead of offering a link that 404s
+    if p.get("url"):  # a live product: send readers to it
+        label = "Visit " + p["url"].split("//")[1]
+        w, _ = button(t, 0, 0, label, "outline", trail="arrow")
+        body += button(t, W - 32 - w, sy + 16, label, "outline", trail="arrow")[1]
+    elif p.get("private"):  # private repo: say so instead of offering a link that 404s
         w, _ = badge(t, 0, 0, "Private research · weights on request", "outline", lead="shield")
         body += badge(t, W - 32 - w, sy + 23, "Private research · weights on request", "outline", lead="shield")[1]
     else:
@@ -724,7 +729,7 @@ FIELDS = [  # name, what I do there, stack, where it shows up
     ("AVIONICS", "load software onto aircraft over ethernet", ["ARINC 615A", "ARINC 665", "VxWorks", "TFTP"], "arinc-615a-cli-tool-suite"),
     ("ASSURANCE", "evidence that records what was measured", ["DO-178C", "MISRA", "CBMC", "MC/DC"], "noyce-ide"),
     ("TOOLS", "workbenches, terminals and HMI studios", ["Code-OSS", "Tauri", "React", "Qt 6"], "openterminalui · embedded-display-studio"),
-    ("TRAINING", "grounded vision-language models, end to end", ["Qwen3-VL", "SAM 2.1", "LoRA", "GRPO"], "skanda-grounding"),
+    ("TRAINING", "grounded vision-language models, end to end", ["Qwen3-VL", "SAM 2.1", "LoRA", "GRPO"], "radgenis"),
     ("INTELLIGENCE", "35B mixture-of-experts on one DGX Spark", ["vLLM", "NVFP4", "MTP", "agents"], "ornith · qwen3.8 · wirevoice"),
 ]
 
@@ -921,7 +926,7 @@ def ascii_hero(t, theme):
     y = 320
     rows = [("whoami", [("Hithesh Karanth", TERM["fg"]), (" · CTO, FlyVI Technologies", TERM["muted"])]),
             ("cat focus.txt", [("From silicon to intelligence, built to be verified.", TERM["muted"])]),
-            ("ls ~/building", [("noyce-ide/  ", TERM["sky"]), ("skanda-grounding/", TERM["sky"])]),
+            ("ls ~/building", [("noyce-ide/  ", TERM["sky"]), ("radgenis/", TERM["sky"])]),
             ("", [("openterminalui/  ", TERM["sky"]), ("embedded-display-studio/", TERM["sky"])])]
     for cmd, segs in rows:
         if cmd:
@@ -947,7 +952,7 @@ def ascii_hero(t, theme):
              f'<text x="24" y="{by + 17}" font-family="{MONO}" font-size="12" xml:space="preserve">'
              f'<tspan fill="{TERM["bg"]}" style="font-weight:700">'
              f'</tspan><tspan fill="{TERM["green"]}">[hk]</tspan><tspan fill="{TERM["fg"]}"> 0:zsh*</tspan>'
-             f'<tspan fill="{TERM["muted"]}">  1:noyce  2:skanda  3:otui  4:eds  5:spark</tspan></text>'
+             f'<tspan fill="{TERM["muted"]}">  1:noyce  2:radgenis  3:otui  4:eds  5:spark</tspan></text>'
              f'<text x="{W - 24}" y="{by + 17}" text-anchor="end" font-family="{MONO}" font-size="12" xml:space="preserve">'
              f'<tspan fill="{TERM["green"]}">●</tspan><tspan fill="{TERM["muted"]}"> dgx-spark  </tspan>'
              f'<tspan fill="{TERM["sky"]}">▲ 351.7 tok/s</tspan><tspan fill="{TERM["muted"]}">  │  hitheshkaranth.dev</tspan></text>')

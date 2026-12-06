@@ -40,7 +40,7 @@ PROJECTS = {
              "finding drives SAM 2.1 to draw the outline, and a clinician accepts or rejects every finding before "
              "signing. The earlier Skanda-0 run is open on Hugging Face.",
         meta="Qwen3-VL · SAM 2.1 · LoRA · GRPO", stars=False),
-    "noyce": dict(repo="noyce-ide-dist", logo="noyce-ide.png", accent="#40c8e0",
+    "noyce": dict(repo="noyce-ide-dist", logo="noyce-ide.png", accent="#40c8e0", url="https://noyce-ide.tech",
         eyebrow="Building now", title="Noyce IDE",
         tagline="Firmware you can prove.",
         desc="An AI-native Code-OSS workbench for safety-critical firmware. Requirements, source, tests, "
@@ -1633,7 +1633,7 @@ def ascii_panel(t, key, p, x, y, w, h, size=11):
 WIDE = {"skanda", "noyce", "wirevoice", "openterminalui", "arinc", "ornith"}
 SLUGS = {"train": "radgenis", "now": "building", "award": "recognition", "oss": "open-source", "mlops": "inference"}
 HEADINGS = {
-    "about": ("About", "Nine years in safety-critical systems, and the tools and AI I build alongside them."),
+    "about": ("About", "Embedded systems at work, tools and AI on the side."),
     "train": ("Grounded radiology", "RadGenis and Skanda V1: X-ray, CT and MRI reads that point to the pixels behind every finding."),
     "now": ("Building now", "What I'm shipping at the moment: a firmware workbench and a radiology workspace."),
     "award": ("Recognition", "Hackathons and awards."),

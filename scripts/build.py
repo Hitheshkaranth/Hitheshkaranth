@@ -33,13 +33,13 @@ THEMES = {  # shadcn/ui zinc tokens
 
 PROJECTS = {
     "skanda": dict(repo=None, logo="skanda.png", accent="#0ea5e9", url="https://radgenis.com",
-        eyebrow="Custom model", title="RadGenis · Skanda V1",
+        eyebrow="Building now", title="RadGenis · Skanda V1",
         tagline="Grounded radiology: every finding points to its pixels.",
         desc="RadGenis is a browser workspace for X-ray, CT and MRI, served by Skanda V1, a 31B vision-language "
-             "model I fine-tuned end to end on one DGX Spark. Qwen3-VL-30B-A3B drafts the report, a [SEG] token per "
+             "model I fine-tuned end to end. Qwen3-VL-30B-A3B drafts the report, a [SEG] token per "
              "finding drives SAM 2.1 to draw the outline, and a clinician accepts or rejects every finding before "
              "signing. The earlier Skanda-0 run is open on Hugging Face.",
-        meta="Qwen3-VL · SAM 2.1 · LoRA · DGX Spark", stars=False),
+        meta="Qwen3-VL · SAM 2.1 · LoRA · GRPO", stars=False),
     "noyce": dict(repo="noyce-ide-dist", logo="noyce-ide.png", accent="#40c8e0",
         eyebrow="Building now", title="Noyce IDE",
         tagline="Firmware you can prove.",
@@ -74,16 +74,6 @@ PROJECTS = {
         desc="A C++23 implementation of the ARINC 615A data-loading protocol: discover avionics targets, read "
              "part information, transfer software over TFTP and manage ARINC 665 media sets. CLI and Qt 6 GUI.",
         meta="C++23 · Qt 6 · ARINC 615A · ARINC 665 · VxWorks", badge=None),
-    "netra-debugger": dict(repo="Netra_System_Debugger_V1", logo="netra-debugger.png", accent="#64d2ff", photo=True,
-        eyebrow="Wearables", title="NETRA System Debugger",
-        desc="Turns wearable telemetry into sensor diagnostics, live plots, obstacle alerts and an "
-             "articulated 3D digital twin.",
-        meta="Python · PySide6 · 3D", badge=None),
-    "netra-device": dict(repo="Netra_Device_Firmware_V1", logo="netra-device.jpg", accent="#ff9f0a", photo=True,
-        eyebrow="Firmware", title="NETRA Device Firmware",
-        desc="ESP32-C6 firmware for ultrasonic obstacle ranging and six-axis MPU6050 motion telemetry, "
-             "streamed to the companion debugger.",
-        meta="C · ESP32-C6 · MPU6050", badge=None),
     "ornith": dict(repo="Ornith-1.5_A3B_Model_DGX_Spark_Setup", logo="ornith.png", accent="#76b900",
         eyebrow="Live on DGX Spark", title="Ornith-1.5-35B-A3B",
         tagline="351.7 tok/s across 16 users.",
@@ -523,14 +513,15 @@ def hero(t, theme):
 
 def bento(t, theme):
     W, H = 1200, 404
+    w3 = (W - 16 - 16) / 3                       # three equal columns, two rows
+    col = lambda i: 8 + i * (w3 + 8)
     tiles = [
-        (8, 8, 584, 190, "plane", "Aerospace & Defence",
-         ["Avionics data loading, high-reliability control and", "safety-critical firmware for aircraft systems."]),
-        (600, 8, 292, 190, "cpu", "Embedded", ["STM32 · ESP32 · Embedded", "Linux HMI · telemetry"]),
-        (900, 8, 292, 190, "wrench", "Developer Tools", ["AI-native IDEs, verification", "pipelines, traceability"]),
-        (8, 206, 388, 190, "scan", "Model Training", ["Grounded radiology VLMs, voice", "assistants and research agents"]),
-        (404, 206, 788, 190, "zap", "MLOps & Inference",
-         ["Serving 35B mixture-of-experts models on a single NVIDIA DGX Spark.", "vLLM · NVFP4 / FP8 quantization · speculative decoding · observability"]),
+        (col(0), 8, w3, 190, "plane", "Aerospace & Defence", ["Avionics data loading and safety-critical", "firmware for aircraft systems."]),
+        (col(1), 8, w3, 190, "cpu", "Embedded", ["STM32, ESP32 and embedded Linux HMI,", "drivers, buses and telemetry."]),
+        (col(2), 8, w3, 190, "wrench", "Developer Tools", ["AI-native IDEs, verification pipelines", "and requirements traceability."]),
+        (col(0), 206, w3, 190, "scan", "Medical Imaging", ["RadGenis: X-ray, CT and MRI reads that", "point to the pixels behind each finding."]),
+        (col(1), 206, w3, 190, "sparkles", "Model Training", ["Skanda, a 31B vision-language model that", "names, outlines and explains each finding."]),
+        (col(2), 206, w3, 190, "zap", "MLOps & Inference", ["Self-hosted 35B mixture-of-experts models:", "vLLM, NVFP4, FP8 and speculative decoding."]),
     ]
     defs = shadow_sm(t)
     body = ""
@@ -636,7 +627,7 @@ def footer(t, theme):
 # Rule: the first frame of every animation is a complete picture, because some
 # viewers (previews, paused or headless renderers) only ever show frame 0.
 
-TERM = dict(bg="#0a0a0c", bar="#141417", fg="#e4e4e7", muted="#71717a", dim="#3f3f46",
+TERM = dict(bg="#0a0a0c", bar="#141417", fg="#e4e4e7", soft="#a1a1aa", muted="#71717a", dim="#3f3f46",
             green="#4ade80", sky="#38bdf8", amber="#fbbf24", pink="#f472b6")
 SPIN = list("⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏")
 FLIP = ""
@@ -724,13 +715,14 @@ def torus_frames(cols=64, rows=30, n=36):
 # extruded into a solid and lit like the classic ASCII torus.
 
 FIELDS = [  # name, what I do there, stack, where it shows up
-    ("SILICON", "bare-metal C on microcontrollers, register to pixel", ["C", "STM32", "ESP32-C6", "LVGL"], "netra-device-firmware"),
+    ("SILICON", "bare-metal C on microcontrollers, register to pixel", ["C", "STM32", "ESP32", "LVGL"], "embedded-display-studio"),
     ("FIRMWARE", "drivers, buses and telemetry for control hardware", ["CAN", "UART", "USB", "RTOS"], "power-electronics controllers"),
     ("AVIONICS", "load software onto aircraft over ethernet", ["ARINC 615A", "ARINC 665", "VxWorks", "TFTP"], "arinc-615a-cli-tool-suite"),
     ("ASSURANCE", "evidence that records what was measured", ["DO-178C", "MISRA", "CBMC", "MC/DC"], "noyce-ide"),
     ("TOOLS", "workbenches, terminals and HMI studios", ["Code-OSS", "Tauri", "React", "Qt 6"], "openterminalui · embedded-display-studio"),
-    ("TRAINING", "grounded vision-language models, end to end", ["Qwen3-VL", "SAM 2.1", "LoRA", "GRPO"], "radgenis"),
-    ("INTELLIGENCE", "35B mixture-of-experts on one DGX Spark", ["vLLM", "NVFP4", "MTP", "agents"], "ornith · qwen3.8 · wirevoice"),
+    ("TRAINING", "grounded vision-language models, end to end", ["Qwen3-VL", "SAM 2.1", "LoRA", "GRPO"], "skanda-0 · skanda v1"),
+    ("IMAGING", "radiology reads that point to their pixels", ["X-ray", "CT", "MRI", "Skanda V1"], "radgenis.com"),
+    ("INTELLIGENCE", "self-hosted 35B mixture-of-experts serving", ["vLLM", "NVFP4", "MTP", "agents"], "ornith · qwen3.8 · wirevoice"),
 ]
 
 
@@ -774,6 +766,13 @@ def field_mask(name, S=96):
         for li, ys in enumerate(layers):
             for y0 in ys:
                 d.ellipse((xs[li] - 9, y0 - 9, xs[li] + 9, y0 + 9), fill=255)
+    elif name == "IMAGING":                     # ribcage: vertebrae and four pairs of ribs
+        for k in range(4):
+            y0, w = 16 + k * 17, 40 - k * 3
+            d.arc((48 - w, y0, 48 + w, y0 + 40), 190, 268, fill=255, width=8)
+            d.arc((48 - w, y0, 48 + w, y0 + 40), 272, 350, fill=255, width=8)
+        for k in range(9):
+            d.rounded_rectangle((43, 6 + k * 9.4, 53, 13 + k * 9.4), radius=2, fill=255)
     elif name == "INTELLIGENCE":                # sparkles
         d.polygon([(44, 6), (53, 39), (86, 48), (53, 57), (44, 90), (35, 57), (2, 48), (35, 39)], fill=255)
         d.polygon([(80, 4), (83, 14), (93, 17), (83, 20), (80, 30), (77, 20), (67, 17), (77, 14)], fill=255)
@@ -797,14 +796,14 @@ def solid_render(mask_pts, th, cols, rows, tilt=.32):
         n1x, n1z = nx * ct + nz * st, -nx * st + nz * ct
         n2y, n2z = ny * cx_ - n1z * sx_, ny * sx_ + n1z * cx_
         ooz = 1 / (3.2 - z2)
-        xp = int(cols / 2 + cols * 1.18 * ooz * x1)
-        yp = int(rows * .46 - rows * 1.32 * ooz * y2)
+        xp = int(cols / 2 + cols * 1.26 * ooz * x1)
+        yp = int(rows * .46 - rows * 1.42 * ooz * y2)
         if 0 <= xp < cols and 0 <= yp < rows and z2 > zbuf[yp][xp]:
             zbuf[yp][xp] = z2
             lum = max(0, min(1, (n1x * L[0] + n2y * L[1] + n2z * L[2]) * .5 + .5))
             if nz:
                 ch = face[min(len(face) - 1, int(lum ** 1.25 * len(face)))]
-                colr = TERM["sky"] if ch in "@$" else TERM["fg"] if ch in "*#%" else TERM["muted"]
+                colr = TERM["sky"] if ch in "@$" else TERM["fg"] if ch in "*#%" else TERM["soft"] if ch in "+=" else TERM["muted"]
             else:
                 ch = wall[min(len(wall) - 1, int(lum * len(wall)))]
                 colr = TERM["dim"] if ch in ".," else TERM["muted"]
@@ -845,37 +844,67 @@ def flip_rows(frames, x, y, size, lh, period, cls):
     return out
 
 
-def hero_stage(per=18, cols=86, art_rows=30):
-    """Per-frame: the turning object, its shadow and live readouts."""
+def hero_stage(per=18, cols=86, art_rows=30, wipe=5):
+    """Per field: the turning object, its shadow and live readouts, then a
+    scan-line wipe (like a CT sweep) that uncovers the next field top-down.
+    The IMAGING field is read like a study: a scan bar passes over it and
+    the readout counts slices."""
     import math
-    frames = []
+    grids = []
     for fi, (name, *_ ) in enumerate(FIELDS):
-        pts = field_points(name)
+        thin = name == "IMAGING"                       # a radiograph is thin: less depth, less tilt
+        pts = field_points(name, depth=.05 if thin else .11)
+        block = []
         for f in range(per):
             u = f / per
             ease = u - math.sin(2 * math.pi * u) / (2 * math.pi)   # lingers face-on, sweeps the edge
             th = .38 + 2 * math.pi * ease
             g = Grid(cols, art_rows + 1)
-            art = solid_render(pts, th, cols - 8, art_rows - 2)
+            art = solid_render(pts, th, cols - 8, art_rows - 2, tilt=.12 if thin else .32)
+            scan = 2 + int((art_rows - 4) * u) if name == "IMAGING" and f else None
             for r, row in enumerate(art):
                 for c, (ch, colr) in enumerate(row):
                     if ch != " ":
-                        g.put(r + 2, c + 4, ch, colr)
+                        if thin:   # radiograph palette: bone white and grey, blue only where the scan bar is
+                            colr = TERM["fg"] if ch in "@$" else TERM["soft"] if ch in "*#%+=" else TERM["muted"]
+                        g.put(r + 2, c + 4, ch, TERM["sky"] if scan is not None and abs(r + 2 - scan) <= 1 else colr)
             # soft ground shadow, narrowing as the object turns edge-on
             span = abs(math.cos(th)) * .3 + .08
             for c in range(cols):
                 d = (c - cols / 2) / (cols * span)
                 if abs(d) < 1:
                     g.put(art_rows - 1, c, "·" if abs(d) < .7 else ".", TERM["dim"])
+            if scan is not None:                       # the gantry's scan bar
+                for c in range(2, cols - 2):
+                    if g.cell[scan][c][0] == " ":
+                        g.put(scan, c, "─", TERM["sky"] if 6 < c < cols - 7 else TERM["dim"])
             yaw = math.degrees(th) % 360
             g.puts(1, 2, ("yaw ", TERM["dim"]), (f"{yaw:5.1f}°", TERM["muted"]), ("  tilt ", TERM["dim"]), ("18.3°", TERM["muted"]))
-            pc = f"{len(pts):,} pts"
-            g.puts(1, cols - 2 - len(pc) - 5, ("mesh ", TERM["dim"]), (pc, TERM["muted"]))
+            if name == "IMAGING":
+                rd = [("slice ", TERM["dim"]), (f"{int(1 + 111 * u):03d}/112", TERM["sky"])]
+            else:
+                rd = [("mesh ", TERM["dim"]), (f"{len(pts):,} pts", TERM["muted"])]
+            g.puts(1, cols - 2 - sum(len(x) for x, _ in rd), *rd)
+            block.append(g)
+        grids.append(block)
+    frames = []
+    for fi, block in enumerate(grids):
+        frames += [g.rows() for g in block]
+        old, new = block[-1], grids[(fi + 1) % len(grids)][0]
+        for k in range(1, wipe + 1):
+            line = 1 + int((art_rows - 1) * k / (wipe + 1))
+            g = Grid(cols, art_rows + 1)
+            for r in range(art_rows + 1):
+                src = new if r < line else old
+                g.cell[r] = list(src.cell[r])
+            g.cell[line] = [(" ", None)] * cols
+            g.put(line, 2, "━" * (cols - 4), TERM["sky"])
+            g.put(line, cols // 2 - 5, " scanning ", TERM["fg"])
             frames.append(g.rows())
     return frames
 
 
-def hero_captions(cols=74):
+def hero_captions(cols=82):
     frames = []
     for fi, (name, what, stack, proj) in enumerate(FIELDS):
         g = Grid(cols, 8)
@@ -939,13 +968,13 @@ def ascii_hero(t, theme):
     body += prompt(40, y, "fields --spin") + cursor(40 + 16 * cw, y)
     # right: the field stage (viewport brackets, turning object, readouts) + synced captions
     sx, sy, size, lh = 690, 62, 8.5, 10.4
-    period = 3.4 * len(FIELDS)
+    period = 4.3 * len(FIELDS)
     vw, vh = 86 * size * .6, 30 * lh + 6
     br = TERM["muted"]
     for cx, cy, dx, dy in ((sx - 6, sy - 6, 1, 1), (sx + vw + 2, sy - 6, -1, 1), (sx - 6, sy + vh - 10, 1, -1), (sx + vw + 2, sy + vh - 10, -1, -1)):
         body += f'<path d="M{cx} {cy + 14 * dy}V{cy}H{cx + 14 * dx}" fill="none" stroke="{br}" stroke-width="1.2"/>'
     body += flip_rows(hero_stage(), sx, sy, size, lh, period, "hs")
-    body += flip_rows(hero_captions(), sx, sy + vh + 18, 10.5, 15, period, "hc")
+    body += flip_rows(hero_captions(), sx, sy + vh + 18, 10, 15, period, "hc")
     # tmux-style status bar
     by = H - 46
     body += (f'<rect x="9" y="{by}" width="{W - 18}" height="26" fill="#111114"/>'
@@ -959,11 +988,11 @@ def ascii_hero(t, theme):
     return svg(W, H, body, defs)
 
 
-def mri_ascii(cols=60, rows=30, fine=False):
+def mri_ascii(cols=60, rows=30, fine=False, scan="mri"):
     """The held-out MRI read as ASCII: grey tissue, and the cells Skanda outlined.
     Contrast is stretched over the brain so ventricles and tumour stand out."""
     ramp = (" .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$" if fine else " .:-=+*#%@")
-    im = Image.open(ASSETS / "skanda-read-mri-skanda.jpg").convert("RGB")
+    im = Image.open(ASSETS / f"skanda-read-{scan}-skanda.jpg").convert("RGB")
     W, H = im.size
     cw, ch = W / cols, H / rows
     px = im.load()
@@ -1395,62 +1424,9 @@ def scene_arinc(cols, rows, acc):
     return [frame(n - 1)] + [frame(f) for f in range(n - 1)] + [frame(n - 1)] * 6, 5.4
 
 
-# ── NETRA debugger: three braille scope channels ──
-def scene_scope(cols, rows, acc):
-    n = 30
-    chans = [("US", TERM["sky"], lambda x, f: math.sin((x + f * 4) * .11) * (.7 + .3 * math.sin((x + f * 4) * .013))),
-             ("AX", TERM["green"], lambda x, f: .6 * math.sin((x + f * 4) * .31) + .25 * math.sin((x + f * 4) * 1.3)),
-             ("GZ", TERM["amber"], lambda x, f: .8 * math.tanh(3 * math.sin((x + f * 4) * .05)))]
-    def frame(f):
-        g = Grid(cols, rows)
-        h = (rows - 2) // 3
-        pw = cols - 14
-        for k, (name, colr, fn) in enumerate(chans):
-            r0 = k * h
-            g.put(r0 + h // 2, 0, name, TERM["muted"])
-            for cc in range(3, 3 + pw, 8):
-                for rr in range(r0, r0 + h):
-                    g.put(rr, cc, "┊" if rr == r0 else " ", TERM["dim"])
-            g.dots(curve_pts(lambda x: (1 - fn(x, f)) / 2 * (h * 4 - 2) + 1, 0, pw * 2), colr, r0=r0, c0=3)
-            v = fn(pw * 2, f)
-            g.put(r0 + h // 2, 3 + pw + 1, f"{v:+.2f}", colr)
-        g.puts(rows - 1, 0, ("● ", TERM["green"]), ("100 Hz · obstacle 1.42 m · twin synced", TERM["muted"]))
-        return g.rows()
-    return [frame(f) for f in range(n)], 3.0
-
-
-# ── NETRA device: sonar cone and echo ──
-def scene_sonar(cols, rows, acc):
-    n = 28
-    wall = cols - 16
-    def frame(f):
-        g = Grid(cols, rows)
-        g.box(1, 0, 5, 12, acc, "ESP32", acc); g.put(2, 2, "C6", TERM["fg"]); g.put(3, 2, "HC-SR04", TERM["muted"]); g.put(4, 2, "MPU6050", TERM["muted"])
-        for rr in range(0, rows - 3):
-            g.put(rr, wall, "▓", TERM["amber"])
-        cy = 3 * 4 + 2
-        phase = ((f + n * .3) % n) / n
-        out_r = phase * 2 * (wall - 12) * 2 if phase < .5 else None
-        back_r = (phase - .5) * 2 * (wall - 12) * 2 if phase >= .5 else None
-        pts = []
-        for trail in (0, 5, 10):  # three wavefronts: ")))" outbound, "(((" echo
-            if out_r is not None and out_r - trail > 2:
-                g.dots([(24 + (out_r - trail) * math.cos(math.radians(a)), cy + (out_r - trail) * math.sin(math.radians(a)))
-                        for a in range(-35, 36, 1)], TERM["sky"])
-            if back_r is not None and back_r - trail > 2:
-                g.dots([((wall * 2) - (back_r - trail) * math.cos(math.radians(a)), cy + (back_r - trail) * math.sin(math.radians(a)))
-                        for a in range(-35, 36, 1)], TERM["pink"])
-        g.put(rows - 3, 12, "0" + "┄" * (wall - 14) + "142 cm", TERM["muted"])
-        g.puts(rows - 2, 0, ("echo ", TERM["muted"]), ("8.27 ms", TERM["fg"]), ("  →  ", TERM["dim"]), ("142 cm", TERM["fg"]), ("   alert ", TERM["muted"]), ("clear", TERM["green"]))
-        wob = math.sin(f / 3) * .04
-        g.puts(rows - 1, 0, ("imu ", TERM["muted"]), (f"ax {wob:+.2f}  ay {-wob / 2:+.2f}  az +0.98 g", TERM["fg"]))
-        return g.rows()
-    return [frame(f) for f in range(n)], 2.8
-
-
 # ── Ornith: tokens streaming, tokenizer-coloured, throughput trace ──
 def scene_tokens(cols, rows, acc):
-    toks = ("Orn|ith|-|1|.|5| runs| on| one| DGX| Spark|:| NV|FP|4| experts|,| FP|8| attention|,| and| multi|-token| "
+    toks = ("Orn|ith|-|1|.|5| runs| on| DGX| Spark|:| NV|FP|4| experts|,| FP|8| attention|,| and| multi|-token| "
             "prediction| drafts| that| are| accepted| most| of| the| time|.| Sixteen| users| share| it| at| 262|K| context|.").split("|")
     width = cols - 2
     def frame(k):
@@ -1561,32 +1537,58 @@ def scene_usage(cols, rows, acc):
 
 
 # ── Skanda card: the MRI in fine ASCII, outline drawing row by row ──
+READS = [  # (scan, command, findings, Skanda IoU, MedGemma IoU): the held-out reads in skanda_reads
+    ("xray", "read chest X-ray", ["effusion", "consolidation"], "0.89", "0.50"),
+    ("ct", "read chest CT", ["lung tumour"], "0.91", "0.01"),
+    ("mri", "read brain MRI", ["oedema", "tumour", "enhancing"], "0.97", "0.24"),
+]
+
+
 def scene_skanda(cols, rows, acc):
-    mc = min(cols - 22, 44)
-    base, mask = mri_ascii(cols=mc, rows=rows)
-    def frame(upto):
+    """X-ray, then CT, then MRI: each scan is outlined row by row as the read
+    comes back, then a scan line wipes in the next study. Frame 0 is the
+    finished MRI read."""
+    mc = min(cols - 24, 44)
+    studies = [(r, *mri_ascii(cols=mc, rows=rows, scan=r[0])) for r in READS]
+
+    def frame(k, upto, wipe=None):
         g = Grid(cols, rows)
+        (scan, cmd, finds, sk, mg), base, mask = studies[k]
         for r in range(rows):
-            b = base[r] if r < len(base) else ""
-            m = mask[r] if r < len(mask) else ""
+            if wipe is not None and r == wipe:
+                g.put(r, 0, "━" * mc, acc)
+                continue
+            (_, _, _, _, _), b_, m_ = studies[(k + 1) % 3] if wipe is not None and r < wipe else studies[k]
+            done = wipe is None and r < upto or wipe is not None
+            b = b_[r] if r < len(b_) else ""
+            m = m_[r] if r < len(m_) else ""
             for c in range(max(len(b), len(m))):
-                if r < upto and c < len(m) and m[c] != " ":
+                if done and c < len(m) and m[c] != " ":
                     g.put(r, c, m[c], acc)
                 elif c < len(b) and b[c] != " ":
                     g.put(r, c, b[c], TERM["muted"])
         x = mc + 2
-        g.puts(1, x, ("❯ ", TERM["green"]), ("read MRI", TERM["fg"]))
-        g.puts(3, x, ("oedema", TERM["fg"]), (" [SEG]", TERM["pink"]))
-        g.puts(4, x, ("tumour", TERM["fg"]), (" [SEG]", TERM["pink"]))
-        g.puts(5, x, ("enhancing", TERM["fg"]), (" [SEG]", TERM["pink"]))
-        g.puts(7, x, ("IoU ", TERM["muted"]), ("0.97", TERM["fg"]))
-        g.puts(8, x, ("MedGemma ", TERM["muted"]), ("0.24", TERM["muted"]))
+        g.puts(1, x, ("❯ ", TERM["green"]), (cmd, TERM["fg"]))
+        shown = len(finds) if wipe is not None else min(len(finds), max(0, upto * len(finds) // max(1, rows // 2)))
+        for j, name in enumerate(finds[:shown]):
+            g.puts(3 + j, x, (name, TERM["fg"]), (" [SEG]", TERM["pink"]))
+        if wipe is not None or upto >= rows:
+            g.puts(7, x, ("IoU ", TERM["muted"]), (sk, TERM["fg"]))
+            g.puts(8, x, ("MedGemma ", TERM["muted"]), (mg, TERM["muted"]))
+        for j, (sc, *_ ) in enumerate(READS):   # which study is on screen
+            g.puts(rows - 1, x + j * 7, ({"xray": "X-ray", "ct": "CT", "mri": "MRI"}[sc], acc if j == k else TERM["dim"]))
         return g.rows()
-    return with_hold(lambda u: frame(u), rows + 1, 10), 4.4
+
+    frames = [frame(2, rows)]                       # still picture: the finished MRI read
+    for k in range(3):
+        frames += [frame(k, u) for u in range(0, rows + 1, 2)]
+        frames += [frame(k, rows)] * 8              # hold on the finished read
+        frames += [frame(k, rows, wipe=w) for w in range(1, rows, 3)]
+    return frames, 13.5
 
 
 SCENES = {"openterminalui": scene_candles, "eds": scene_hmi, "noyce": scene_checks, "wirevoice": scene_harness,
-          "arinc": scene_arinc, "netra-debugger": scene_scope, "netra-device": scene_sonar, "ornith": scene_tokens,
+          "arinc": scene_arinc, "ornith": scene_tokens,
           "qwen38": scene_shards, "qwen36": scene_users, "opentokenmonitor": scene_usage, "skanda": scene_skanda}
 
 
@@ -1629,11 +1631,11 @@ def ascii_panel(t, key, p, x, y, w, h, size=11):
 # ── main ─────────────────────────────────────────────────────────────────────
 
 WIDE = {"skanda", "noyce", "wirevoice", "openterminalui", "arinc", "ornith"}
-SLUGS = {"train": "skanda", "now": "building", "award": "recognition", "oss": "open-source", "mlops": "inference"}
+SLUGS = {"train": "radgenis", "now": "building", "award": "recognition", "oss": "open-source", "mlops": "inference"}
 HEADINGS = {
-    "about": ("About", "Aerospace, embedded systems, developer tools, applied AI and model training."),
-    "train": ("Custom model training", "Skanda: a 31B vision-language model, fine-tuned end to end on one DGX Spark."),
-    "now": ("Building now", "What I'm shipping at the moment."),
+    "about": ("About", "Nine years in safety-critical systems, and the tools and AI I build alongside them."),
+    "train": ("Grounded radiology", "RadGenis and Skanda V1: X-ray, CT and MRI reads that point to the pixels behind every finding."),
+    "now": ("Building now", "What I'm shipping at the moment: a firmware workbench and a radiology workspace."),
     "award": ("Recognition", "Hackathons and awards."),
     "oss": ("Open source", "Projects anyone can run, fork and extend."),
     "systems": ("Systems work", "Avionics, firmware and hardware tooling."),
